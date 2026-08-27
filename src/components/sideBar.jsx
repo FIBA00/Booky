@@ -17,6 +17,7 @@ export function Sidebar(activeItem = "home") {
 	const signupIcon = /*html*/ `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14"></path></svg>`;
 
 	const sidebarHtml = /*html*/ `
+	
     <aside id="sidebar-nav"
         class=" fixed left-0 top-0 h-screen w-64 bg-gray-900 text-white border-r border-gray-800 flex flex-col z-50 transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-md">
 
@@ -53,18 +54,18 @@ export function Sidebar(activeItem = "home") {
 			
 			
 			`
-				: isAuthenticated
-					? /*html*/ `
+					: isAuthenticated
+						? /*html*/ `
 		<p class="px-4 py-2 mt-6 text-xs font-bold text-gray-500 uppercase tracking-widest">Personal</p>
 			<a href="/profile" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${activeItem === "profile" ? "bg-brand/10 text-brand font-bold" : "text-gray-400 hover:bg-gray-900 hover:text-white"}">${profileIcon}My Profile</a>
 			<a href="/profile#favorites" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${activeItem === "favorites" ? "bg-brand/10 text-brand font-bold" : "text-gray-400 hover:bg-gray-900 hover:text-white"}">${favIcon}Favorites</a>
 			
 			`
-					: /*html*/ `
+						: /*html*/ `
 			<p class="px-4 py-2 mt-6 text-xs font-bold text-gray-500 uppercase tracking-widest">Account</p>
 			<a href="/login" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${activeItem === "login" ? "bg-brand/10 text-brand font-bold" : "text-gray-400 hover:bg-gray-900 hover:text-white"}">${signupIcon}Login / Signup</a>
 			`
-		}
+			}
             </nav>
     </aside>
     `;
