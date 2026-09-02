@@ -7,86 +7,90 @@ import Home from "./pages/home.jsx";
 
 // ! auth related
 const LoginPage = lazy(() =>
-  import("./pages/AuthPages").then(m => ({ default: m.LoginPage }))
+  import("./pages/AuthPages").then((m) => ({ default: m.LoginPage })),
 );
 const RegisterPage = lazy(() =>
-  import("./pages/AuthPages").then(m => ({ default: m.RegisterPage }))
+  import("./pages/AuthPages").then((m) => ({ default: m.RegisterPage })),
 );
 const ForgotPasswordPage = lazy(() =>
-  import("./pages/AuthPages").then(m => ({ default: m.ForgotPasswordPage }))
+  import("./pages/AuthPages").then((m) => ({ default: m.ForgotPasswordPage })),
 );
 const ResetPasswordPage = lazy(() =>
-  import("./pages/AuthPages").then(m => ({ default: m.ResetPasswordPage }))
+  import("./pages/AuthPages").then((m) => ({ default: m.ResetPasswordPage })),
 );
 
 // ! user pages
 const DashboardPage = lazy(() =>
-  import("./pages/UserPages").then(m => ({ default: m.DashboardPage }))
+  import("./pages/UserPages").then((m) => ({ default: m.DashboardPage })),
 );
 const BooksPage = lazy(() =>
-  import("./pages/UserPages").then(m => ({ default: m.BooksPage }))
+  import("./pages/UserPages").then((m) => ({ default: m.BooksPage })),
 );
 const BookDetailsPage = lazy(() =>
-  import("./pages/UserPages").then(m => ({ default: m.BookDetailsPage }))
+  import("./pages/UserPages").then((m) => ({ default: m.BookDetailsPage })),
 );
 
-// ! user related 
+// ! user related
 const CartPage = lazy(() =>
-  import("./pages/UserExtras").then(m => ({ default: m.CartPage }))
+  import("./pages/UserExtras").then((m) => ({ default: m.CartPage })),
 );
 const CheckoutPage = lazy(() =>
-  import("./pages/UserExtras").then(m => ({ default: m.CheckoutPage }))
+  import("./pages/UserExtras").then((m) => ({ default: m.CheckoutPage })),
 );
 const DiscussionsPage = lazy(() =>
-  import("./pages/UserExtras").then(m => ({ default: m.DiscussionsPage }))
+  import("./pages/UserExtras").then((m) => ({ default: m.DiscussionsPage })),
 );
 const LibraryPage = lazy(() =>
-  import("./pages/UserExtras").then(m => ({ default: m.LibraryPage }))
+  import("./pages/UserExtras").then((m) => ({ default: m.LibraryPage })),
 );
 const NotificationsPage = lazy(() =>
-  import("./pages/UserExtras").then(m => ({ default: m.NotificationsPage }))
+  import("./pages/UserExtras").then((m) => ({ default: m.NotificationsPage })),
 );
 const OrderDetailsPage = lazy(() =>
-  import("./pages/UserExtras").then(m => ({ default: m.OrderDetailsPage }))
+  import("./pages/UserExtras").then((m) => ({ default: m.OrderDetailsPage })),
 );
 const OrdersPage = lazy(() =>
-  import("./pages/UserExtras").then(m => ({ default: m.OrdersPage }))
+  import("./pages/UserExtras").then((m) => ({ default: m.OrdersPage })),
 );
 const ProfilePage = lazy(() =>
-  import("./pages/UserExtras").then(m => ({ default: m.ProfilePage }))
+  import("./pages/UserExtras").then((m) => ({ default: m.ProfilePage })),
 );
 const RentalsPage = lazy(() =>
-  import("./pages/UserExtras").then(m => ({ default: m.RentalsPage }))
+  import("./pages/UserExtras").then((m) => ({ default: m.RentalsPage })),
 );
 const ReviewsPage = lazy(() =>
-  import("./pages/UserExtras").then(m => ({ default: m.ReviewsPage }))
+  import("./pages/UserExtras").then((m) => ({ default: m.ReviewsPage })),
 );
 
 // ! bussiness owners related
 const DiscussionPage = lazy(() => import("./pages/rooms.jsx"));
 const AnalyticsPage = lazy(() =>
-  import("./pages/TenantPages").then(m => ({ default: m.AnalyticsPage }))
+  import("./pages/TenantPages").then((m) => ({ default: m.AnalyticsPage })),
 );
 const FinancePage = lazy(() =>
-  import("./pages/TenantPages").then(m => ({ default: m.FinancePage }))
+  import("./pages/TenantPages").then((m) => ({ default: m.FinancePage })),
 );
 const InventoryPage = lazy(() =>
-  import("./pages/TenantPages").then(m => ({ default: m.InventoryPage }))
+  import("./pages/TenantPages").then((m) => ({ default: m.InventoryPage })),
 );
 const TenantBookEditorPage = lazy(() =>
-  import("./pages/TenantPages").then(m => ({ default: m.TenantBookEditorPage }))
+  import("./pages/TenantPages").then((m) => ({
+    default: m.TenantBookEditorPage,
+  })),
 );
 const TenantBooksPage = lazy(() =>
-  import("./pages/TenantPages").then(m => ({ default: m.TenantBooksPage }))
+  import("./pages/TenantPages").then((m) => ({ default: m.TenantBooksPage })),
 );
 const TenantDashboardPage = lazy(() =>
-  import("./pages/TenantPages").then(m => ({ default: m.TenantDashboardPage }))
+  import("./pages/TenantPages").then((m) => ({
+    default: m.TenantDashboardPage,
+  })),
 );
 const TenantSettingsPage = lazy(() =>
-  import("./pages/TenantPages").then(m => ({ default: m.TenantSettingsPage }))
+  import("./pages/TenantPages").then((m) => ({
+    default: m.TenantSettingsPage,
+  })),
 );
-
-
 
 export default function App() {
   return (

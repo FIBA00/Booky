@@ -1,8 +1,7 @@
 /* Booky — Modern Library Atelier: parchment canvas, ink spine rail, Library Green actions. */
 @import "tailwindcss";
 
-@theme
-{
+@theme {
   --font-display: "DM Serif Display", Georgia, serif;
   --font-sans: "Manrope", Arial, sans-serif;
   --color-ink: #1d2b29;
@@ -17,18 +16,15 @@
   --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-*
-{
+* {
   box-sizing: border-box;
 }
 
-html
-{
+html {
   background: var(--color-paper);
 }
 
-body
-{
+body {
   margin: 0;
   min-width: 320px;
   background: var(--color-paper);
@@ -39,122 +35,101 @@ body
 button,
 input,
 select,
-textarea
-{
+textarea {
   font: inherit;
 }
 
 button:not(:disabled),
-a[href]
-{
+a[href] {
   cursor: pointer;
 }
 
-a
-{
+a {
   color: inherit;
   text-decoration: none;
 }
 
-:focus-visible
-{
+:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--color-library), white 35%);
   outline-offset: 3px;
 }
 
-.display
-{
+.display {
   font-family: var(--font-display);
   letter-spacing: -0.035em;
 }
 
-.card-lift
-{
-  transition: transform 180ms var(--ease-snappy), box-shadow 180ms var(--ease-snappy), border-color 180ms var(--ease-snappy);
+.card-lift {
+  transition:
+    transform 180ms var(--ease-snappy),
+    box-shadow 180ms var(--ease-snappy),
+    border-color 180ms var(--ease-snappy);
 }
 
-.card-lift:hover
-{
+.card-lift:hover {
   transform: translateY(-3px);
-  box-shadow: 0 15px 30px rgba(29, 43, 41, .10);
-  border-color: rgba(31, 107, 89, .34);
+  box-shadow: 0 15px 30px rgba(29, 43, 41, 0.1);
+  border-color: rgba(31, 107, 89, 0.34);
 }
 
-.button-press:active
-{
-  transform: scale(.97);
+.button-press:active {
+  transform: scale(0.97);
 }
 
-.hide-scrollbar::-webkit-scrollbar
-{
+.hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-.hide-scrollbar
-{
+.hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-.thin-scrollbar::-webkit-scrollbar
-{
+.thin-scrollbar::-webkit-scrollbar {
   width: 5px;
   height: 5px;
 }
 
-.thin-scrollbar::-webkit-scrollbar-thumb
-{
+.thin-scrollbar::-webkit-scrollbar-thumb {
   background: #c9c3b8;
   border-radius: 999px;
 }
 
-@media (prefers-reduced-motion: no-preference)
-{
-  .enter
-  {
-    animation: enter .42s var(--ease-snappy) both;
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 0.42s var(--ease-snappy) both;
   }
 
-  .pulse-live
-  {
+  .pulse-live {
     animation: pulseLive 2s ease-in-out infinite;
   }
 }
 
-@keyframes enter
-{
-  from
-  {
+@keyframes enter {
+  from {
     opacity: 0;
     transform: translateY(10px);
   }
 
-  to
-  {
+  to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@keyframes pulseLive
-{
-
+@keyframes pulseLive {
   0%,
-  100%
-  {
+  100% {
     opacity: 1;
   }
 
-  50%
-  {
-    opacity: .42;
+  50% {
+    opacity: 0.42;
   }
 }
 
-@media (max-width: 767px)
-{
-  .mobile-safe
-  {
+@media (max-width: 767px) {
+  .mobile-safe {
     padding-bottom: 5.5rem;
   }
 }

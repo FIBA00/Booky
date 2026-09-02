@@ -1,1 +1,1 @@
-// ! Global book hook 
+// ! Global book hook

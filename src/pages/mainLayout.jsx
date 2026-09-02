@@ -40,7 +40,6 @@ const tenantNav = [
   ["/tenant/settings", "Settings", Settings],
 ];
 
-
 export default function AppShell({ children }) {
   const [open, setOpen] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
@@ -111,7 +110,7 @@ export default function AppShell({ children }) {
             </Link>
             <div className="relative">
               <button
-                onClick={() => setNoticeOpen(state => !state)}
+                onClick={() => setNoticeOpen((state) => !state)}
                 className="relative rounded-xl p-2 text-ink/70 transition hover:bg-moss"
                 aria-label="Open notifications"
               >
@@ -130,7 +129,7 @@ export default function AppShell({ children }) {
                       See all
                     </Link>
                   </div>
-                  {notifications.map(notice => (
+                  {notifications.map((notice) => (
                     <Link
                       key={notice.id}
                       onClick={() => setNoticeOpen(false)}

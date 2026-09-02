@@ -9,7 +9,7 @@ export default function Brand({ inverse = false }) {
     >
       <span className="relative flex h-10 w-10 shrink-0 items-center justify-center">
         <img
-          onError={event => {
+          onError={(event) => {
             event.currentTarget.style.display = "none";
             event.currentTarget.nextElementSibling.style.display = "flex";
           }}

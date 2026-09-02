@@ -3,7 +3,6 @@ import { NavLink } from "react-router-dom";
 // ! internal imports
 import Brand from "./brand.jsx";
 
-
 export default function SideNav({ close }) {
   const { user } = useAuth();
   return (

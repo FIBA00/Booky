@@ -11,22 +11,22 @@ import { AuthProvider, CartProvider } from "./context/cartContext.jsx";
 import "./index.css";
 
 const queryClient = new QueryClient({
-	defaultOptions: {
-		queries: { retry: 1, staleTime: 60_000, refetchOnWindowFocus: false },
-	},
+  defaultOptions: {
+    queries: { retry: 1, staleTime: 60_000, refetchOnWindowFocus: false },
+  },
 });
 
 createRoot(document.getElementById("root")).render(
-	<StrictMode>
-		<QueryClientProvider client={queryClient}>
-			<AuthProvider>
-				<CartProvider>
-					<BrowserRouter>
-						<App />
-						<Toaster richColors position="top-right" />
-					</BrowserRouter>
-				</CartProvider>
-			</AuthProvider>
-		</QueryClientProvider>
-	</StrictMode>,
+  <StrictMode>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <CartProvider>
+          <BrowserRouter>
+            <App />
+            <Toaster richColors position="top-right" />
+          </BrowserRouter>
+        </CartProvider>
+      </AuthProvider>
+    </QueryClientProvider>
+  </StrictMode>,
 );
