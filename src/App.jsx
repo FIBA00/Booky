@@ -3,8 +3,9 @@ import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
 // ! internal imports
-import Home from "./pages/Home.jsx";
+import Home from "./pages/home.jsx";
 
+// ! auth related
 const LoginPage = lazy(() =>
   import("./pages/AuthPages").then(m => ({ default: m.LoginPage }))
 );
@@ -17,6 +18,8 @@ const ForgotPasswordPage = lazy(() =>
 const ResetPasswordPage = lazy(() =>
   import("./pages/AuthPages").then(m => ({ default: m.ResetPasswordPage }))
 );
+
+// ! user pages
 const DashboardPage = lazy(() =>
   import("./pages/UserPages").then(m => ({ default: m.DashboardPage }))
 );
@@ -60,7 +63,7 @@ const ReviewsPage = lazy(() =>
 );
 
 // ! bussiness owners related
-const DiscussionPage = lazy(() => import("./pages/DiscussionPage"));
+const DiscussionPage = lazy(() => import("./pages/rooms.jsx"));
 const AnalyticsPage = lazy(() =>
   import("./pages/TenantPages").then(m => ({ default: m.AnalyticsPage }))
 );

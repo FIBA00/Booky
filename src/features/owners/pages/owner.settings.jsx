@@ -6,9 +6,6 @@ import { toast } from "sonner";
 import PrimaryButton from "../../../components/buttonPrimary.jsx";
 import PageHeader from "../../../components/pageHeader.jsx";
 
-
-
-
 export function SettingsPage() {
 	return (
 		<div className="enter">

@@ -6,7 +6,7 @@ import { ArrowLeft, Info, UsersRound } from "lucide-react";
 import DiscussionRoom from "../components/chat/DiscussionRoom";
 import { books } from "../lib/mockData.js";
 
-export default function DiscussionPage() {
+export default function Rooms() {
 	const { roomId, bookId } = useParams();
 	const id = roomId || bookId || "atomic-habits";
 	const book = books.find((item) => item.id === id) || books[0];

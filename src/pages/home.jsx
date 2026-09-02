@@ -11,7 +11,7 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 
 // ! internal imports
-import { books } from "../lib/mockData";
+import { books } from "../lib/mockData.js";
 import Brand from "../components/brand.jsx";
 import SectionMarker from "../components/sectionMarker.jsx";
 
