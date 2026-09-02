@@ -6,7 +6,7 @@ import { Link, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { books, notifications, readingMonths } from "../lib/mockData";
 import { commerceApi, reviewsApi } from "../services/api/bookyApi";
-import { useCart } from "../context/AppContext";
+import { useCart } from "../context/cartContext";
 import { BookGrid } from "../components/books/BookCard";
 import { BackLink, EmptyState, LoadingState, MetricCard, PageHeader, PrimaryButton, SectionMarker, SecondaryButton, StatusBadge } from "../components/common/UI";
 import { TrendChart } from "../components/dashboard/Charts";

@@ -1,7 +1,7 @@
 /* Booky — Modern Library Atelier router: public discovery sits beside protected reader and tenant workspaces. */
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import { useAuth } from "./context/AppContext";
+import { useAuth } from "./context/cartContext";
 import AppShell from "./components/layout/AppShell";
 import Home from "./pages/Home";
 import { Brand, EmptyState } from "./components/common/UI";

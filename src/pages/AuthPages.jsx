@@ -7,7 +7,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { Brand, PrimaryButton } from "../components/common/UI";
-import { useAuth } from "../context/AppContext";
+import { useAuth } from "../context/cartContext";
 import { authApi } from "../services/api/bookyApi";
 
 const loginSchema = z.object({ email: z.string().email("Enter a valid email address."), password: z.string().min(8, "Use at least 8 characters."), remember: z.boolean().optional() });
