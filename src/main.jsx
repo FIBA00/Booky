@@ -1,10 +1,15 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+/* Booky — Modern Library Atelier bootstrap: editorial type with a reliable application foundation. */
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "sonner";
+import App from "./App";
+import { AuthProvider, CartProvider } from "./context/AppContext";
+import "./index.css";
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 60_000, refetchOnWindowFocus: false } } });
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode><QueryClientProvider client={queryClient}><AuthProvider><CartProvider><BrowserRouter><App/><Toaster richColors position="top-right"/></BrowserRouter></CartProvider></AuthProvider></QueryClientProvider></StrictMode>,
+);
