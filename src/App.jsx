@@ -1,10 +1,9 @@
 /* Booky — Modern Library Atelier router: public discovery sits beside protected reader and tenant workspaces. */
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import { useAuth } from "./context/cartContext";
-import AppShell from "./components/layout/AppShell";
-import Home from "./pages/Home";
-import { Brand, EmptyState } from "./components/common/UI";
+
+// ! internal imports
+import Home from "./pages/Home.jsx";
 
 const LoginPage = lazy(() =>
   import("./pages/AuthPages").then(m => ({ default: m.LoginPage }))
@@ -27,6 +26,8 @@ const BooksPage = lazy(() =>
 const BookDetailsPage = lazy(() =>
   import("./pages/UserPages").then(m => ({ default: m.BookDetailsPage }))
 );
+
+// ! user related 
 const CartPage = lazy(() =>
   import("./pages/UserExtras").then(m => ({ default: m.CartPage }))
 );
@@ -57,6 +58,8 @@ const RentalsPage = lazy(() =>
 const ReviewsPage = lazy(() =>
   import("./pages/UserExtras").then(m => ({ default: m.ReviewsPage }))
 );
+
+// ! bussiness owners related
 const DiscussionPage = lazy(() => import("./pages/DiscussionPage"));
 const AnalyticsPage = lazy(() =>
   import("./pages/TenantPages").then(m => ({ default: m.AnalyticsPage }))
@@ -80,52 +83,7 @@ const TenantSettingsPage = lazy(() =>
   import("./pages/TenantPages").then(m => ({ default: m.TenantSettingsPage }))
 );
 
-function ProtectedRoute({ children }) {
-  const { user } = useAuth();
-  return user ? children : <Navigate to="/login" replace />;
-}
-function TenantRoute({ children }) {
-  const { user } = useAuth();
-  return ["tenant_admin", "platform_admin", "staff"].includes(user?.role) ? (
-    children
-  ) : (
-    <Navigate to="/dashboard" replace />
-  );
-}
-function Workspace({ children, tenant = false }) {
-  return (
-    <ProtectedRoute>
-      {tenant ? (
-        <TenantRoute>
-          <AppShell>{children}</AppShell>
-        </TenantRoute>
-      ) : (
-        <AppShell>{children}</AppShell>
-      )}
-    </ProtectedRoute>
-  );
-}
-function NotFound() {
-  return (
-    <div className="min-h-screen bg-paper p-8">
-      <Brand />
-      <main className="mx-auto flex max-w-lg items-center pt-28">
-        <EmptyState
-          title="This page is not on the shelf"
-          text="The route may have moved, or it may need to be created in the connected Booky service."
-          action={
-            <a
-              className="rounded-xl bg-library px-4 py-3 text-sm font-extrabold text-white"
-              href="/dashboard"
-            >
-              Return to your desk
-            </a>
-          }
-        />
-      </main>
-    </div>
-  );
-}
+
 
 export default function App() {
   return (

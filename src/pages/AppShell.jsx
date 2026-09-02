@@ -19,8 +19,8 @@ import {
   X,
 } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { useAuth, useCart } from "../../context/cartContext";
-import { notifications } from "../../lib/mockData";
+import { useAuth, useCart } from "../context/cartContext";
+import { notifications } from "../lib/mockData";
 
 const readerNav = [
   ["/dashboard", "Dashboard", LayoutDashboard],

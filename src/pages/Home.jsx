@@ -9,14 +9,20 @@ import {
 	Sparkles,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+
+// ! internal imports
 import { books } from "../lib/mockData";
-import { Brand, SectionMarker } from "../components/common/UI";
-import { BookGrid } from "../components/books/BookCard";
+import Brand from "../components/brand.jsx";
+import SectionMarker from "../components/sectionMarker.jsx";
+
+// ? missing import
+// import  BookGrid  from "../components/BookCard";
+
 export default function Home() {
 	const navigate = useNavigate();
 	return (
 		<div className="overflow-hidden bg-paper">
-			<header className="mx-auto flex max-w-[1420px] items-center justify-between px-5 py-5 sm:px-8">
+			<header className="mx-auto flex max-w-355 items-center justify-between px-5 py-5 sm:px-8">
 				<Brand />
 				<nav className="hidden items-center gap-7 text-sm font-bold text-ink/60 md:flex">
 					<a href="#discover">Discover</a>
@@ -36,7 +42,7 @@ export default function Home() {
 					</Link>
 				</div>
 			</header>
-			<section className="relative mx-auto max-w-[1420px] px-5 pb-14 pt-6 sm:px-8 lg:pb-20">
+			<section className="relative mx-auto max-w-355 px-5 pb-14 pt-6 sm:px-8 lg:pb-20">
 				<div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-12 sm:px-12 lg:min-h-[600px] lg:px-16 lg:py-20">
 					<img
 						src="/manus-storage/booky-hero-library_4fd499e5.jpg"
@@ -117,7 +123,7 @@ export default function Home() {
 							Browse all books <ArrowRight size={16} />
 						</Link>
 					</div>
-					<BookGrid books={books.slice(0, 3)} compact />
+					{/* <BookGrid books={books.slice(0, 3)} compact /> */}
 				</div>
 			</section>
 			<section
